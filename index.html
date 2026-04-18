@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TimerX — Multi Timer App</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="app">
+
+    <!-- ─── Header ─────────────────────────────────────── -->
+    <header>
+      <div class="logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M12 1C5.925 1 1 5.925 1 12s4.925 11 11 11 11-4.925 11-11S18.075 1 12 1zm0 2a9 9 0 110 18A9 9 0 0112 3zm-1 4v6.414l4.293 4.293 1.414-1.414L13 12.586V7h-2z"/>
+          </svg>
+        </div>
+        <h1>TIMERX</h1>
+      </div>
+      <p>PRECISION MULTI-TIMER SYSTEM</p>
+    </header>
+
+    <!-- ─── Timer Input Section ────────────────────────── -->
+    <section class="input-card" aria-label="Timer Input">
+      <h2>New Timer</h2>
+
+      <!-- Optional label -->
+      <div class="label-row">
+        <label for="timerName">Timer label (optional)</label>
+        <input
+          type="text"
+          id="timerName"
+          placeholder="e.g. Pasta boiling, Meeting, Coffee…"
+          maxlength="40"
+        />
+      </div>
+
+      <!-- Hours / Minutes / Seconds -->
+      <div class="time-inputs" role="group" aria-label="Set time">
+        <div class="time-field">
+          <label for="hours">Hours</label>
+          <input type="number" id="hours" min="0" max="99" value="0" placeholder="00" />
+        </div>
+
+        <span class="separator" aria-hidden="true">:</span>
+
+        <div class="time-field">
+          <label for="minutes">Minutes</label>
+          <input type="number" id="minutes" min="0" max="59" value="0" placeholder="00" />
+        </div>
+
+        <span class="separator" aria-hidden="true">:</span>
+
+        <div class="time-field">
+          <label for="seconds">Seconds</label>
+          <input type="number" id="seconds" min="0" max="59" value="0" placeholder="00" />
+        </div>
+      </div>
+
+      <!-- Validation error -->
+      <p class="error-msg" id="errorMsg" role="alert">
+        Please enter a time greater than 0.
+      </p>
+
+      <!-- Start button -->
+      <button class="btn-start" id="startBtn" type="button">
+        &#9654;&nbsp;&nbsp;Start New Timer
+      </button>
+    </section>
+
+    <!-- ─── Active Timers Display Section ──────────────── -->
+    <section class="timers-section" aria-label="Active Timers">
+      <h2>
+        Active Timers
+        <span class="count-badge" id="timerCount">0</span>
+      </h2>
+
+      <div class="timers-grid" id="timersGrid">
+        <!-- Empty state (shown when no timers are running) -->
+        <div class="empty-state" id="emptyState" aria-live="polite">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M12 1C5.925 1 1 5.925 1 12s4.925 11 11 11 11-4.925 11-11S18.075 1 12 1zm0 2a9 9 0 110 18A9 9 0 0112 3zm-1 4v6.414l4.293 4.293 1.414-1.414L13 12.586V7h-2z"/>
+          </svg>
+          <p>No active timers. Set a time above and hit Start.</p>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /.app -->
+
+  <!-- JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
